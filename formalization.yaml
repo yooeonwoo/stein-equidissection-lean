@@ -1,0 +1,295 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Stein's Equidissection Conjecture (Krachun's Theorem) in Lean 4"
+  description: >-
+    A complete, sorry-free Lean 4 / Mathlib formalization of the two main theorems of D. Krachun,
+    "A Proof of Stein's Equidissection Conjecture" (arXiv:2611.20240), together with Monsky's
+    theorem as a corollary. Theorem 2 (flow cancellation): for a K^2-valued flow on a finite
+    loopless trivalent multigraph, where K carries a discrete valuation with residue
+    characteristic 2, the sum of the vertex areas A_v over the vertices of minimal weight has
+    valuation strictly larger than the minimal weight. It is proved both for an arbitrary
+    discrete valuation subring of a field (the general form indicated in the paper's remark) and
+    in the paper's literal form for a number field and a prime above 2. Theorem 1 (Stein's
+    conjecture): if a balanced polygon in the plane is dissected into n triangles of equal area,
+    then n is even. Balanced polygons and equidissections are defined by genuine plane geometry:
+    closed triangles are convex hulls of three points with positive area, pairwise disjoint
+    topological interiors and union the polygon, and a balanced polygon is a compact set whose
+    topological boundary is a finite union of non-overlapping oriented segments, with the set
+    locally on their left and its complement on their right, such that the boundary vectors
+    parallel to any direction sum to zero. Monsky's theorem (the unit square has no
+    equidissection into an odd number of triangles) follows by showing that the unit square is
+    a balanced polygon in this sense. The 3,877-line proof establishes the cancellation theorem
+    for multigraphs of arbitrary degree by the paper's induction (residue quadratic form on
+    rank-two lattices and lifting of residue flows), proves by a germ and line-integration
+    argument that the counterclockwise side vectors of an equidissection of a balanced polygon
+    are balanced in every direction, and passes from real coordinates to a number field by
+    Zariski's lemma instead of the Tarski–Seidenberg principle.
+  authors:
+    - "Eonwoo Yoo (yooeonwoo)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Eonwoo Yoo (yooeonwoo)"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["52C20", "05C21", "52B45"]
+
+sources:
+  - title: "A Proof of Stein's Equidissection Conjecture"
+    authors:
+      - "Dmitry Krachun"
+    id: "arxiv:2611.20240"
+    type: "paper"
+    location: "Theorem 1 and Theorem 2; https://arxiv.org/abs/2611.20240"
+    relationship: "formalizes"
+    note: >-
+      arXiv:2611.20240 [math.CO], version 1 of 15 November 2026. The formalization proves
+      Theorem 2 (in the paper's form for number fields, and in the general form for discrete
+      valuation rings of residue characteristic 2 indicated in the remark of Section 3) and
+      Theorem 1. The proof of Theorem 2 follows the paper's induction (Propositions 3 and 5),
+      for multigraphs of arbitrary degree. The reduction of Theorem 1 to Theorem 2 is organised
+      differently from Section 3 of the paper; see fidelity.divergences.
+    license: "arXiv.org perpetual, non-exclusive license 1.0"
+    author_endorsement: "not-contacted"
+  - title: "A property of trivalent graphs related to equidissections"
+    authors:
+      - "Daniil Rudenko"
+    id: "arxiv:1411.0285"
+    type: "paper"
+    location: "Theorem 1 and Section 3; https://arxiv.org/abs/1411.0285"
+    relationship: "background"
+    note: >-
+      Source of the reduction from equidissections of balanced polygons to flows on trivalent
+      graphs, and of the cancellation theorem for rational flows, which Krachun's Theorem 2
+      generalises. Not formalized separately; the case K = Q of flow_cancellation_numberField
+      recovers its Theorem 1.
+    license: "arXiv.org perpetual, non-exclusive license 1.0"
+    author_endorsement: "not-contacted"
+  - title: "A generalized conjecture about cutting a polygon into triangles of equal areas"
+    authors:
+      - "Sherman Stein"
+    id: "doi:10.1007/s004540010021"
+    type: "paper"
+    location: "https://doi.org/10.1007/s004540010021"
+    relationship: "background"
+    note: >-
+      Discrete Comput. Geom. 24 (2000), 141-145. Source of the conjecture that no balanced
+      (special) polygon has an equidissection into an odd number of triangles, proved here as
+      stein_equidissection.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On dividing a square into triangles"
+    authors:
+      - "Paul Monsky"
+    id: "doi:10.1080/00029890.1970.11992441"
+    type: "paper"
+    location: "https://doi.org/10.1080/00029890.1970.11992441"
+    relationship: "independently-proves"
+    note: >-
+      Amer. Math. Monthly 77 (1970), 161-164. Monsky's theorem is obtained here as the corollary
+      monsky_square of Stein's conjecture, not by Monsky's argument (Sperner's lemma and a
+      2-adic valuation on the reals).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Theorem 2 (for discrete valuation rings of residue characteristic 2 and for number
+    fields) and Theorem 1 of Krachun (arXiv:2611.20240) in full, and Monsky's theorem for the
+    unit square, without sorry, native_decide, or custom axioms. Also proves the cancellation
+    theorem for finite multigraphs of arbitrary degree (sum_ordArea_mem_lvl), Proposition 5 of
+    the paper (exists_flow_lift), that the unit square is a balanced polygon with an
+    equidissection into two triangles, that a nondegenerate triangle is not a balanced
+    polygon, and the instance of Theorem 2 for the theta graph. Proposition 6 of the paper (reduction to algebraic coordinates by
+    Tarski–Seidenberg) and the valuation-theoretic alternative of the remark in Section 3 are
+    not formalized; they are replaced by a specialisation to a number field.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "SteinEquidissection.flow_cancellation_dvr"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "SteinEquidissection.flow_cancellation_numberField"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "SteinEquidissection.stein_equidissection"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "SteinEquidissection.monsky_square"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Single-phase Lean 4 formalization under human direction: Claude Fable 5.2, working as a
+        coding agent with a local Lean 4.35.0-rc2 / Mathlib toolchain, read the paper's LaTeX
+        source, designed the definitions and the proof architecture, and wrote the complete
+        3,877-line proof from scratch (lifting of residue flows, the cancellation theorem for
+        multigraphs of arbitrary degree, the trivalent and valuation-theoretic forms of
+        Theorem 2, the specialisation to a number field, the plane geometry of triangles, germs
+        and line integrals, and the unit square) together with the packaging; statement
+        specification, coordination, and audit by Eonwoo Yoo.
+      cost:
+        wall_time: "completed on 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "Apple Silicon Mac and GitHub Actions"
+      prompting_notes: >-
+        The maintainer's coordination workflow supplied the paper's LaTeX source, the names and
+        intended content of the four target theorems, the requirement that balanced polygons
+        and equidissections be defined by plane geometry rather than by a flow graph, a
+        recommended proof architecture following the paper (lattice basis lemma, spanning-forest
+        lifting, induction for Theorem 2, a valuation on the finitely generated field of
+        coordinates, subdivision and degenerate triangles), and the zero-sorry and
+        standard-axiom constraints. The agent kept the statements and the proof of Theorem 2
+        but replaced the valuation extension by a specialisation to a number field and the
+        subdivision by the balanced-sides identity; see fidelity.divergences.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed with AI assistance under human direction and verified mechanically by the Lean 4
+    kernel (lake build), leanchecker, a standard-axiom audit, and the Lean Comparator. The
+    repository's CI workflow runs the Palomar Comparator preflight.
+
+fidelity:
+  divergences: >-
+    Statements. (1) Valuations are multiplicative, as in Mathlib: the paper's
+    nu(sum) > m(Gamma, f) is val(sum) < val(A v0), where v0 is a vertex with A v0 != 0 and
+    val(A v) <= val(A v0) for all v (a vertex of minimal weight, which exists exactly when
+    m(Gamma, f) is finite), and the sum is over the vertices with val(A v) = val(A v0). (2) A
+    graph is given by finite types V and E and maps src, dst : E -> V; oriented edges are pairs
+    (e, b) in E x Bool; trivalent means that every vertex is the source of exactly three
+    oriented edges, and loopless that src e != dst e. (3) The vertex areas are any function A
+    with A v = omega(f d1, f d2) for two distinct oriented edges d1, d2 leaving v, so that all
+    sign choices of the paper are covered. (4) flow_cancellation_dvr is stated for a
+    ValuationSubring O of a field K with IsDiscreteValuationRing O and
+    CharP (IsLocalRing.ResidueField O) 2; flow_cancellation_numberField for a number field K
+    and p : HeightOneSpectrum (RingOfIntegers K) with 2 in p, with Mathlib's p.valuation K.
+    (5) The plane is R x R. A triangle is the convex hull of three points and its area is
+    |det| / 2. An equidissection of a set P is a family of n triangles of positive, equal area
+    with pairwise disjoint topological interiors and union P. (6) A balanced polygon is a
+    compact set P together with finitely many nondegenerate oriented segments whose union is
+    the topological boundary of P, any two of which meet in at most one point, such that at
+    every relative interior point of a segment the set P contains a short segment along the
+    left normal and its complement a short segment along the right normal, and such that for
+    every direction the vectors of the segments parallel to it sum to zero. Polygonal regions
+    with holes or several components are allowed, so Theorem 1 is proved in slightly greater
+    generality than for simple polygons. (7) "No odd equidissection" is stated as Even n. No
+    hypothesis of the paper was strengthened and no conclusion was weakened.
+    Proof. (a) Theorem 2 is deduced from a cancellation theorem for finite multigraphs with
+    vertices of arbitrary degree, in which A v is replaced by the sum of omega(f d, f d') over
+    the pairs of oriented edges at v ordered by a fixed ranking; its proof is the paper's
+    induction. (b) Rank-two lattices are not formalized as modules: a lattice L in O^2 not
+    contained in pi O^2 with determinant of valuation m is represented by a primitive vector a,
+    as {w : omega(a, w) in pi^m O}, and Smith normal form is replaced by an explicit
+    complementary vector. Proposition 3 is proved for all lattices at once. (c) Proposition 5
+    is proved by contracting edges instead of homology or a spanning forest. (d) Proposition 6
+    (Tarski-Seidenberg) is not used; the real coordinates are specialised to a number field by
+    Zariski's lemma, as a ring homomorphism from the finitely generated Q-algebra they
+    generate. (e) The paper's subdivision of the sides, pairing of boundary pieces and
+    degenerate triangles are replaced by the identity that, for every direction, the
+    counterclockwise side vectors of the triangles parallel to it sum to zero, proved by
+    comparing left and right germs of the triangles and of the polygon at generic points of a
+    line and integrating along the line; the flow graph then has one vertex for every triangle
+    and one for every direction class.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
+  notes: >-
+    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
+    checks, leanchecker, a standard-axiom audit, and the Lean Comparator. No independent human
+    domain-expert mathematical referee has reviewed the proof.
+
+alignment:
+  namespace: "SteinEquidissection"
+  definitions:
+    - source: "standard area form omega on K^2"
+      lean: "SteinEquidissection.areaForm"
+      module: "Challenge"
+    - source: "source vertex of an oriented edge of a multigraph"
+      lean: "SteinEquidissection.dartSrc"
+      module: "Challenge"
+    - source: "oriented edges with a given source vertex"
+      lean: "SteinEquidissection.dartsAt"
+      module: "Challenge"
+    - source: "finite loopless trivalent multigraph"
+      lean: "SteinEquidissection.IsTrivalent"
+      module: "Challenge"
+    - source: "flow with values in an abelian group"
+      lean: "SteinEquidissection.IsFlow"
+      module: "Challenge"
+    - source: "vertex areas A_v, well defined up to sign"
+      lean: "SteinEquidissection.IsVertexArea"
+      module: "Challenge"
+    - source: "closed triangle with given vertices"
+      lean: "SteinEquidissection.triangle"
+      module: "Challenge"
+    - source: "area of a triangle"
+      lean: "SteinEquidissection.triangleArea"
+      module: "Challenge"
+    - source: "equidissection of a polygon into n triangles"
+      lean: "SteinEquidissection.IsEquidissection"
+      module: "Challenge"
+    - source: "left normal of a vector"
+      lean: "SteinEquidissection.leftNormal"
+      module: "Challenge"
+    - source: "oriented boundary of a polygon"
+      lean: "SteinEquidissection.IsOrientedBoundary"
+      module: "Challenge"
+    - source: "balanced polygon (Stein's special polygon)"
+      lean: "SteinEquidissection.BalancedPolygon"
+      module: "Challenge"
+  statements:
+    - source: "Krachun (arXiv:2611.20240), Theorem 2, in the generality of the remark of Section 3"
+      lean: "SteinEquidissection.flow_cancellation_dvr"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For a discrete valuation subring O of a field K whose residue field has characteristic
+        2, a K^2-valued flow f on a finite loopless trivalent multigraph, vertex areas A, and a
+        vertex v0 of minimal weight with A v0 != 0: O.valuation of the sum of A v over the
+        vertices with O.valuation (A v) = O.valuation (A v0) is less than O.valuation (A v0).
+        Proved unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "Krachun (arXiv:2611.20240), Theorem 2"
+      lean: "SteinEquidissection.flow_cancellation_numberField"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The same statement for a number field K, a height-one prime p of its ring of integers
+        with 2 in p, and the valuation p.valuation K. Proved unconditionally using only
+        [propext, Quot.sound, Classical.choice].
+    - source: "Krachun (arXiv:2611.20240), Theorem 1 (Stein's conjecture)"
+      lean: "SteinEquidissection.stein_equidissection"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        If BalancedPolygon P and IsEquidissection P T for a family T of n triangles, then
+        Even n. Proved unconditionally using only [propext, Quot.sound, Classical.choice].
+    - source: "Monsky (1970), main theorem"
+      lean: "SteinEquidissection.monsky_square"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        If IsEquidissection (Set.Icc 0 1 ×ˢ Set.Icc 0 1) T for a family T of n triangles, then
+        Even n. Deduced from stein_equidissection by proving that the unit square is a balanced
+        polygon. Proved unconditionally using only [propext, Quot.sound, Classical.choice].
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib, and the PalomarTemplate starter repository.
